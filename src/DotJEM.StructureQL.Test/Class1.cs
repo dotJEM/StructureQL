@@ -14,6 +14,16 @@ namespace DotJEM.StructureQL.Test
                 Is.EqualTo(expected));
         }
 
+        [TestCase("{name,name}", "name")]
+        [TestCase("{name:*,name:**}", "name")]
+        [TestCase("{user:{name,name}}", "name")]
+        [TestCase("{users:[..]{name,*,name}}", "name")]
+        public void Parse_DuplicateProperty_ThrowsClearError(string query, string name)
+        {
+            ArgumentException? error = Assert.Throws<ArgumentException>(() => new StructureQL().Parse(query));
+            Assert.That(error!.Message, Is.EqualTo($"Duplicate property selector '{name}' in the same object."));
+        }
+
         static IEnumerable<string[]> Parse_QueryInput_ReturnsExpected_Sources {
             get
             {
@@ -42,6 +52,10 @@ namespace DotJEM.StructureQL.Test
                 yield return Case(
                     "{ name, age, val }",
                     "OBJECT(name=INCLUDE(),age=INCLUDE(),val=INCLUDE())");
+
+                yield return Case(
+                    "{name,Name,user:{name},other:{name}}",
+                    "OBJECT(name=INCLUDE(),Name=INCLUDE(),user=OBJECT(name=INCLUDE()),other=OBJECT(name=INCLUDE()))");
                 
                 yield return Case(
                     "{ name, age, arr:[1..9]* }",

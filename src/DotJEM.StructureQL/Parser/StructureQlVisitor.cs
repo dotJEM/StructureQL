@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Antlr4.Runtime.Tree;
 using DotJEM.StructureQL.Generated.Parser;
@@ -18,6 +19,18 @@ public class StructureQlVisitor : StructureQLBaseVisitor<IStructureQuery>
 
     public override IStructureQuery VisitObject(StructureQLParser.ObjectContext context)
     {
+        HashSet<string> names = new(StringComparer.Ordinal);
+        foreach (StructureQLParser.MatchContext match in context.match())
+        {
+            StructureQLParser.PropertyContext property = match.property();
+            if (property != null)
+            {
+                string name = property.STRING().GetText();
+                if (!names.Add(name))
+                    throw new ArgumentException($"Duplicate property selector '{name}' in the same object.");
+            }
+        }
+
         return new ObjectStructureQuery(Visit(context.children));
     }
 
