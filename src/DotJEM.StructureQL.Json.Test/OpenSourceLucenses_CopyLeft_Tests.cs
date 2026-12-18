@@ -9,6 +9,23 @@ namespace DotJEM.StructureQL.Json.Test
 
     public class OpenSourceLucenses_CopyLeft_Tests
     {
+        [TestCase("{123}", "123")]
+        [TestCase("{123abc}", "123abc")]
+        [TestCase("{\"first name\"}", "first name")]
+        [TestCase("{\"config.version\"}", "config.version")]
+        [TestCase("{\"quote\\\"and\\\\slash\"}", "quote\"and\\slash")]
+        [TestCase("{\"\\u0061\"}", "a")]
+        [TestCase("{\"\"}", "")]
+        public void Query_PropertyName_SelectsExactKey(string selector, string name)
+        {
+            JObject source = new JObject { [name] = 42, ["other"] = 1 };
+
+            JObject result = source.Query(selector);
+
+            Assert.That(result.Count, Is.EqualTo(1));
+            Assert.That((int?)result[name], Is.EqualTo(42));
+        }
+
         [TestCase("*")]
         [TestCase("**")]
         [TestCase("{ * }")]

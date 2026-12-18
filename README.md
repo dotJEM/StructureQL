@@ -91,6 +91,19 @@ Result:
 **Return specific named properties:**  
 `{id,name}`
 
+Property names may be bare or double-quoted. A bare name is one or more
+characters other than whitespace (space, tab, newline, carriage return, or
+U+3000) and `* { } [ ] : , . " \`. Numeric names are allowed, so both
+`{123}` and `{123abc}` select properties. Array bounds remain integers.
+
+Use double quotes for names containing excluded characters or for an empty
+name: `{"first name","config.version",""}`. Quoted names use JSON string
+escapes: `\"`, `\\`, `\/`, `\b`, `\f`, `\n`, `\r`, `\t`, and `\u` followed
+by four hexadecimal digits. For example, `{"a\"b","a\\b"}` selects names
+containing a quote and a backslash. Unescaped control characters and invalid
+escapes are not allowed. Unquoted `{first name}` and `{config.version}` are
+invalid; quote the names instead.
+
 Code
 ```CSharp
 JObject result = json.Query("{id,name}");

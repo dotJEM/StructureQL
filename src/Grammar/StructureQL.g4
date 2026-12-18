@@ -1,7 +1,7 @@
 grammar StructureQL;
 
 query
-    : match | object
+    : (match | object) EOF
     ;
 
 array
@@ -13,8 +13,7 @@ object
     ;
 
 property
-    : STRING
-    | STRING ':' part
+    : (STRING | INTEGER | QUOTED_STRING) (':' part)?
     ;
 
 part
@@ -49,11 +48,15 @@ fragment DIGIT
     ;
 
 fragment ESC
-    : '\\' .
+    : '\\' (["\\/bfnrt] | 'u' HEX HEX HEX HEX)
+    ;
+
+fragment HEX
+    : [0-9a-fA-F]
     ;
 
 fragment CHAR
-    : ~( ' ' | '\t' | '\n' | '\r' | '\u3000' | '*' | '{' | '}' | '[' | ']' | ':' | ',' | '.' )
+    : ~( ' ' | '\t' | '\n' | '\r' | '\u3000' | '*' | '{' | '}' | '[' | ']' | ':' | ',' | '.' | '"' | '\\' )
     ;
 
 WS : (' '|'\t'|'\r'|'\n'|'\u3000') -> skip;
@@ -64,4 +67,8 @@ INTEGER
 
 STRING 
     : CHAR+
+    ;
+
+QUOTED_STRING
+    : '"' (ESC | ~["\\\u0000-\u001F])* '"'
     ;

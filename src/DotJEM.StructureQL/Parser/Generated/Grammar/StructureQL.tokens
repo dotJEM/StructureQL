@@ -10,6 +10,7 @@ T__8=9
 WS=10
 INTEGER=11
 STRING=12
+QUOTED_STRING=13
 '['=1
 '..'=2
 ']'=3
