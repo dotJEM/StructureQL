@@ -14,6 +14,31 @@ namespace DotJEM.StructureQL.Test
                 Is.EqualTo(expected));
         }
 
+        [TestCase("{123}", "OBJECT(123=INCLUDE())")]
+        [TestCase("{123abc}", "OBJECT(123abc=INCLUDE())")]
+        [TestCase("{123:[1..9]*}", "OBJECT(123=ARRAY(1,9,OBJECT(SIMPLE(*))))")]
+        [TestCase("{\"first name\"}", "OBJECT(first name=INCLUDE())")]
+        [TestCase("{\"config.version\":{name}}", "OBJECT(config.version=OBJECT(name=INCLUDE()))")]
+        [TestCase("{\"quote\\\"and\\\\slash\"}", "OBJECT(quote\"and\\slash=INCLUDE())")]
+        [TestCase("{\"\\u0061\\n\\t\\/\\b\\f\\r\"}", "OBJECT(a\n\t/\b\f\r=INCLUDE())")]
+        [TestCase("{\"\"}", "OBJECT(=INCLUDE())")]
+        public void Parse_PropertyNames_ReturnsDecodedName(string query, string expected)
+        {
+            Assert.That(new StructureQL().Parse(query).Explain(), Is.EqualTo(expected));
+        }
+
+        [TestCase("{first name}")]
+        [TestCase("{config.version}")]
+        [TestCase("{\"bad\\q\"}")]
+        [TestCase("{\"bad\\u12x4\"}")]
+        [TestCase("{\"unterminated}")]
+        [TestCase("{\"line\nbreak\"}")]
+        [TestCase("{name} trailing")]
+        public void Parse_InvalidPropertyNames_Throws(string query)
+        {
+            Assert.That(() => new StructureQL().Parse(query), Throws.ArgumentException);
+        }
+
         static IEnumerable<string[]> Parse_QueryInput_ReturnsExpected_Sources {
             get
             {

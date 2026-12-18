@@ -29,10 +29,11 @@ namespace DotJEM.StructureQL
             parser.RemoveErrorListeners();
             parser.AddErrorListener(errorCollector);
 
+            StructureQLParser.QueryContext query = parser.query();
             if (!errorCollector.IsValid)
                 throw new ArgumentException(errorCollector.ErrorMessage);
 
-            return parser.query().Accept(new StructureQlVisitor());
+            return query.Accept(new StructureQlVisitor());
         }
     }
 }

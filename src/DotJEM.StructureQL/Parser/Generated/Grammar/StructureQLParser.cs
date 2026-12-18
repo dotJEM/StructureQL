@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-// Generated from Grammar\StructureQL.g4 by ANTLR 4.9.2
+// Generated from Grammar/StructureQL.g4 by ANTLR 4.9.2
 
 // Unreachable code detected
 #pragma warning disable 0162
@@ -38,7 +38,7 @@ public partial class StructureQLParser : Parser {
 	protected static PredictionContextCache sharedContextCache = new PredictionContextCache();
 	public const int
 		T__0=1, T__1=2, T__2=3, T__3=4, T__4=5, T__5=6, T__6=7, T__7=8, T__8=9, 
-		WS=10, INTEGER=11, STRING=12;
+		WS=10, INTEGER=11, STRING=12, QUOTED_STRING=13;
 	public const int
 		RULE_query = 0, RULE_array = 1, RULE_object = 2, RULE_property = 3, RULE_part = 4, 
 		RULE_match = 5, RULE_recursiveMatchAll = 6, RULE_simpleMatchAll = 7, RULE_number = 8;
@@ -52,7 +52,7 @@ public partial class StructureQLParser : Parser {
 	};
 	private static readonly string[] _SymbolicNames = {
 		null, null, null, null, null, null, null, null, null, null, "WS", "INTEGER", 
-		"STRING"
+		"STRING", "QUOTED_STRING"
 	};
 	public static readonly IVocabulary DefaultVocabulary = new Vocabulary(_LiteralNames, _SymbolicNames);
 
@@ -87,6 +87,7 @@ public partial class StructureQLParser : Parser {
 	}
 
 	public partial class QueryContext : ParserRuleContext {
+		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode Eof() { return GetToken(StructureQLParser.Eof, 0); }
 		[System.Diagnostics.DebuggerNonUserCode] public MatchContext match() {
 			return GetRuleContext<MatchContext>(0);
 		}
@@ -121,20 +122,22 @@ public partial class StructureQLParser : Parser {
 		QueryContext _localctx = new QueryContext(Context, State);
 		EnterRule(_localctx, 0, RULE_query);
 		try {
+			EnterOuterAlt(_localctx, 1);
+			{
 			State = 20;
 			ErrorHandler.Sync(this);
 			switch (TokenStream.LA(1)) {
 			case T__7:
 			case T__8:
+			case INTEGER:
 			case STRING:
-				EnterOuterAlt(_localctx, 1);
+			case QUOTED_STRING:
 				{
 				State = 18;
 				match();
 				}
 				break;
 			case T__3:
-				EnterOuterAlt(_localctx, 2);
 				{
 				State = 19;
 				@object();
@@ -142,6 +145,9 @@ public partial class StructureQLParser : Parser {
 				break;
 			default:
 				throw new NoViableAltException(this);
+			}
+			State = 22;
+			Match(Eof);
 			}
 		}
 		catch (RecognitionException re) {
@@ -199,33 +205,33 @@ public partial class StructureQLParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 22;
-			Match(T__0);
 			State = 24;
+			Match(T__0);
+			State = 26;
 			ErrorHandler.Sync(this);
 			_la = TokenStream.LA(1);
 			if (_la==INTEGER) {
 				{
-				State = 23;
+				State = 25;
 				_localctx.lower = number();
 				}
 			}
 
-			State = 26;
-			Match(T__1);
 			State = 28;
+			Match(T__1);
+			State = 30;
 			ErrorHandler.Sync(this);
 			_la = TokenStream.LA(1);
 			if (_la==INTEGER) {
 				{
-				State = 27;
+				State = 29;
 				_localctx.upper = number();
 				}
 			}
 
-			State = 30;
+			State = 32;
 			Match(T__2);
-			State = 31;
+			State = 33;
 			_localctx.elementQuery = part();
 			}
 		}
@@ -278,27 +284,27 @@ public partial class StructureQLParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 33;
+			State = 35;
 			Match(T__3);
-			State = 34;
+			State = 36;
 			match();
-			State = 39;
+			State = 41;
 			ErrorHandler.Sync(this);
 			_la = TokenStream.LA(1);
 			while (_la==T__4) {
 				{
 				{
-				State = 35;
+				State = 37;
 				Match(T__4);
-				State = 36;
+				State = 38;
 				match();
 				}
 				}
-				State = 41;
+				State = 43;
 				ErrorHandler.Sync(this);
 				_la = TokenStream.LA(1);
 			}
-			State = 42;
+			State = 44;
 			Match(T__5);
 			}
 		}
@@ -315,6 +321,8 @@ public partial class StructureQLParser : Parser {
 
 	public partial class PropertyContext : ParserRuleContext {
 		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode STRING() { return GetToken(StructureQLParser.STRING, 0); }
+		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode INTEGER() { return GetToken(StructureQLParser.INTEGER, 0); }
+		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode QUOTED_STRING() { return GetToken(StructureQLParser.QUOTED_STRING, 0); }
 		[System.Diagnostics.DebuggerNonUserCode] public PartContext part() {
 			return GetRuleContext<PartContext>(0);
 		}
@@ -345,28 +353,31 @@ public partial class StructureQLParser : Parser {
 	public PropertyContext property() {
 		PropertyContext _localctx = new PropertyContext(Context, State);
 		EnterRule(_localctx, 6, RULE_property);
+		int _la;
 		try {
-			State = 48;
+			EnterOuterAlt(_localctx, 1);
+			{
+			State = 46;
+			_la = TokenStream.LA(1);
+			if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << INTEGER) | (1L << STRING) | (1L << QUOTED_STRING))) != 0)) ) {
+			ErrorHandler.RecoverInline(this);
+			}
+			else {
+				ErrorHandler.ReportMatch(this);
+			    Consume();
+			}
+			State = 49;
 			ErrorHandler.Sync(this);
-			switch ( Interpreter.AdaptivePredict(TokenStream,4,Context) ) {
-			case 1:
-				EnterOuterAlt(_localctx, 1);
+			_la = TokenStream.LA(1);
+			if (_la==T__6) {
 				{
-				State = 44;
-				Match(STRING);
-				}
-				break;
-			case 2:
-				EnterOuterAlt(_localctx, 2);
-				{
-				State = 45;
-				Match(STRING);
-				State = 46;
-				Match(T__6);
 				State = 47;
+				Match(T__6);
+				State = 48;
 				part();
 				}
-				break;
+			}
+
 			}
 		}
 		catch (RecognitionException re) {
@@ -421,34 +432,34 @@ public partial class StructureQLParser : Parser {
 		PartContext _localctx = new PartContext(Context, State);
 		EnterRule(_localctx, 8, RULE_part);
 		try {
-			State = 54;
+			State = 55;
 			ErrorHandler.Sync(this);
 			switch (TokenStream.LA(1)) {
 			case T__7:
 				EnterOuterAlt(_localctx, 1);
 				{
-				State = 50;
+				State = 51;
 				recursiveMatchAll();
 				}
 				break;
 			case T__8:
 				EnterOuterAlt(_localctx, 2);
 				{
-				State = 51;
+				State = 52;
 				simpleMatchAll();
 				}
 				break;
 			case T__0:
 				EnterOuterAlt(_localctx, 3);
 				{
-				State = 52;
+				State = 53;
 				array();
 				}
 				break;
 			case T__3:
 				EnterOuterAlt(_localctx, 4);
 				{
-				State = 53;
+				State = 54;
 				@object();
 				}
 				break;
@@ -505,27 +516,29 @@ public partial class StructureQLParser : Parser {
 		MatchContext _localctx = new MatchContext(Context, State);
 		EnterRule(_localctx, 10, RULE_match);
 		try {
-			State = 59;
+			State = 60;
 			ErrorHandler.Sync(this);
 			switch (TokenStream.LA(1)) {
 			case T__7:
 				EnterOuterAlt(_localctx, 1);
 				{
-				State = 56;
+				State = 57;
 				recursiveMatchAll();
 				}
 				break;
 			case T__8:
 				EnterOuterAlt(_localctx, 2);
 				{
-				State = 57;
+				State = 58;
 				simpleMatchAll();
 				}
 				break;
+			case INTEGER:
 			case STRING:
+			case QUOTED_STRING:
 				EnterOuterAlt(_localctx, 3);
 				{
-				State = 58;
+				State = 59;
 				property();
 				}
 				break;
@@ -575,7 +588,7 @@ public partial class StructureQLParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 61;
+			State = 62;
 			Match(T__7);
 			}
 		}
@@ -621,7 +634,7 @@ public partial class StructureQLParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 63;
+			State = 64;
 			Match(T__8);
 			}
 		}
@@ -668,7 +681,7 @@ public partial class StructureQLParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 65;
+			State = 66;
 			Match(INTEGER);
 			}
 		}
@@ -685,61 +698,61 @@ public partial class StructureQLParser : Parser {
 
 	private static char[] _serializedATN = {
 		'\x3', '\x608B', '\xA72A', '\x8133', '\xB9ED', '\x417C', '\x3BE7', '\x7786', 
-		'\x5964', '\x3', '\xE', '\x46', '\x4', '\x2', '\t', '\x2', '\x4', '\x3', 
+		'\x5964', '\x3', '\xF', 'G', '\x4', '\x2', '\t', '\x2', '\x4', '\x3', 
 		'\t', '\x3', '\x4', '\x4', '\t', '\x4', '\x4', '\x5', '\t', '\x5', '\x4', 
 		'\x6', '\t', '\x6', '\x4', '\a', '\t', '\a', '\x4', '\b', '\t', '\b', 
 		'\x4', '\t', '\t', '\t', '\x4', '\n', '\t', '\n', '\x3', '\x2', '\x3', 
-		'\x2', '\x5', '\x2', '\x17', '\n', '\x2', '\x3', '\x3', '\x3', '\x3', 
-		'\x5', '\x3', '\x1B', '\n', '\x3', '\x3', '\x3', '\x3', '\x3', '\x5', 
-		'\x3', '\x1F', '\n', '\x3', '\x3', '\x3', '\x3', '\x3', '\x3', '\x3', 
-		'\x3', '\x4', '\x3', '\x4', '\x3', '\x4', '\x3', '\x4', '\a', '\x4', '(', 
-		'\n', '\x4', '\f', '\x4', '\xE', '\x4', '+', '\v', '\x4', '\x3', '\x4', 
-		'\x3', '\x4', '\x3', '\x5', '\x3', '\x5', '\x3', '\x5', '\x3', '\x5', 
-		'\x5', '\x5', '\x33', '\n', '\x5', '\x3', '\x6', '\x3', '\x6', '\x3', 
-		'\x6', '\x3', '\x6', '\x5', '\x6', '\x39', '\n', '\x6', '\x3', '\a', '\x3', 
-		'\a', '\x3', '\a', '\x5', '\a', '>', '\n', '\a', '\x3', '\b', '\x3', '\b', 
-		'\x3', '\t', '\x3', '\t', '\x3', '\n', '\x3', '\n', '\x3', '\n', '\x2', 
-		'\x2', '\v', '\x2', '\x4', '\x6', '\b', '\n', '\f', '\xE', '\x10', '\x12', 
-		'\x2', '\x2', '\x2', '\x46', '\x2', '\x16', '\x3', '\x2', '\x2', '\x2', 
-		'\x4', '\x18', '\x3', '\x2', '\x2', '\x2', '\x6', '#', '\x3', '\x2', '\x2', 
-		'\x2', '\b', '\x32', '\x3', '\x2', '\x2', '\x2', '\n', '\x38', '\x3', 
-		'\x2', '\x2', '\x2', '\f', '=', '\x3', '\x2', '\x2', '\x2', '\xE', '?', 
-		'\x3', '\x2', '\x2', '\x2', '\x10', '\x41', '\x3', '\x2', '\x2', '\x2', 
-		'\x12', '\x43', '\x3', '\x2', '\x2', '\x2', '\x14', '\x17', '\x5', '\f', 
-		'\a', '\x2', '\x15', '\x17', '\x5', '\x6', '\x4', '\x2', '\x16', '\x14', 
-		'\x3', '\x2', '\x2', '\x2', '\x16', '\x15', '\x3', '\x2', '\x2', '\x2', 
-		'\x17', '\x3', '\x3', '\x2', '\x2', '\x2', '\x18', '\x1A', '\a', '\x3', 
-		'\x2', '\x2', '\x19', '\x1B', '\x5', '\x12', '\n', '\x2', '\x1A', '\x19', 
-		'\x3', '\x2', '\x2', '\x2', '\x1A', '\x1B', '\x3', '\x2', '\x2', '\x2', 
-		'\x1B', '\x1C', '\x3', '\x2', '\x2', '\x2', '\x1C', '\x1E', '\a', '\x4', 
-		'\x2', '\x2', '\x1D', '\x1F', '\x5', '\x12', '\n', '\x2', '\x1E', '\x1D', 
-		'\x3', '\x2', '\x2', '\x2', '\x1E', '\x1F', '\x3', '\x2', '\x2', '\x2', 
-		'\x1F', ' ', '\x3', '\x2', '\x2', '\x2', ' ', '!', '\a', '\x5', '\x2', 
-		'\x2', '!', '\"', '\x5', '\n', '\x6', '\x2', '\"', '\x5', '\x3', '\x2', 
-		'\x2', '\x2', '#', '$', '\a', '\x6', '\x2', '\x2', '$', ')', '\x5', '\f', 
-		'\a', '\x2', '%', '&', '\a', '\a', '\x2', '\x2', '&', '(', '\x5', '\f', 
-		'\a', '\x2', '\'', '%', '\x3', '\x2', '\x2', '\x2', '(', '+', '\x3', '\x2', 
-		'\x2', '\x2', ')', '\'', '\x3', '\x2', '\x2', '\x2', ')', '*', '\x3', 
-		'\x2', '\x2', '\x2', '*', ',', '\x3', '\x2', '\x2', '\x2', '+', ')', '\x3', 
-		'\x2', '\x2', '\x2', ',', '-', '\a', '\b', '\x2', '\x2', '-', '\a', '\x3', 
-		'\x2', '\x2', '\x2', '.', '\x33', '\a', '\xE', '\x2', '\x2', '/', '\x30', 
-		'\a', '\xE', '\x2', '\x2', '\x30', '\x31', '\a', '\t', '\x2', '\x2', '\x31', 
-		'\x33', '\x5', '\n', '\x6', '\x2', '\x32', '.', '\x3', '\x2', '\x2', '\x2', 
-		'\x32', '/', '\x3', '\x2', '\x2', '\x2', '\x33', '\t', '\x3', '\x2', '\x2', 
-		'\x2', '\x34', '\x39', '\x5', '\xE', '\b', '\x2', '\x35', '\x39', '\x5', 
-		'\x10', '\t', '\x2', '\x36', '\x39', '\x5', '\x4', '\x3', '\x2', '\x37', 
-		'\x39', '\x5', '\x6', '\x4', '\x2', '\x38', '\x34', '\x3', '\x2', '\x2', 
-		'\x2', '\x38', '\x35', '\x3', '\x2', '\x2', '\x2', '\x38', '\x36', '\x3', 
-		'\x2', '\x2', '\x2', '\x38', '\x37', '\x3', '\x2', '\x2', '\x2', '\x39', 
-		'\v', '\x3', '\x2', '\x2', '\x2', ':', '>', '\x5', '\xE', '\b', '\x2', 
-		';', '>', '\x5', '\x10', '\t', '\x2', '<', '>', '\x5', '\b', '\x5', '\x2', 
-		'=', ':', '\x3', '\x2', '\x2', '\x2', '=', ';', '\x3', '\x2', '\x2', '\x2', 
-		'=', '<', '\x3', '\x2', '\x2', '\x2', '>', '\r', '\x3', '\x2', '\x2', 
-		'\x2', '?', '@', '\a', '\n', '\x2', '\x2', '@', '\xF', '\x3', '\x2', '\x2', 
-		'\x2', '\x41', '\x42', '\a', '\v', '\x2', '\x2', '\x42', '\x11', '\x3', 
-		'\x2', '\x2', '\x2', '\x43', '\x44', '\a', '\r', '\x2', '\x2', '\x44', 
-		'\x13', '\x3', '\x2', '\x2', '\x2', '\t', '\x16', '\x1A', '\x1E', ')', 
-		'\x32', '\x38', '=',
+		'\x2', '\x5', '\x2', '\x17', '\n', '\x2', '\x3', '\x2', '\x3', '\x2', 
+		'\x3', '\x3', '\x3', '\x3', '\x5', '\x3', '\x1D', '\n', '\x3', '\x3', 
+		'\x3', '\x3', '\x3', '\x5', '\x3', '!', '\n', '\x3', '\x3', '\x3', '\x3', 
+		'\x3', '\x3', '\x3', '\x3', '\x4', '\x3', '\x4', '\x3', '\x4', '\x3', 
+		'\x4', '\a', '\x4', '*', '\n', '\x4', '\f', '\x4', '\xE', '\x4', '-', 
+		'\v', '\x4', '\x3', '\x4', '\x3', '\x4', '\x3', '\x5', '\x3', '\x5', '\x3', 
+		'\x5', '\x5', '\x5', '\x34', '\n', '\x5', '\x3', '\x6', '\x3', '\x6', 
+		'\x3', '\x6', '\x3', '\x6', '\x5', '\x6', ':', '\n', '\x6', '\x3', '\a', 
+		'\x3', '\a', '\x3', '\a', '\x5', '\a', '?', '\n', '\a', '\x3', '\b', '\x3', 
+		'\b', '\x3', '\t', '\x3', '\t', '\x3', '\n', '\x3', '\n', '\x3', '\n', 
+		'\x2', '\x2', '\v', '\x2', '\x4', '\x6', '\b', '\n', '\f', '\xE', '\x10', 
+		'\x12', '\x2', '\x3', '\x3', '\x2', '\r', '\xF', '\x2', 'G', '\x2', '\x16', 
+		'\x3', '\x2', '\x2', '\x2', '\x4', '\x1A', '\x3', '\x2', '\x2', '\x2', 
+		'\x6', '%', '\x3', '\x2', '\x2', '\x2', '\b', '\x30', '\x3', '\x2', '\x2', 
+		'\x2', '\n', '\x39', '\x3', '\x2', '\x2', '\x2', '\f', '>', '\x3', '\x2', 
+		'\x2', '\x2', '\xE', '@', '\x3', '\x2', '\x2', '\x2', '\x10', '\x42', 
+		'\x3', '\x2', '\x2', '\x2', '\x12', '\x44', '\x3', '\x2', '\x2', '\x2', 
+		'\x14', '\x17', '\x5', '\f', '\a', '\x2', '\x15', '\x17', '\x5', '\x6', 
+		'\x4', '\x2', '\x16', '\x14', '\x3', '\x2', '\x2', '\x2', '\x16', '\x15', 
+		'\x3', '\x2', '\x2', '\x2', '\x17', '\x18', '\x3', '\x2', '\x2', '\x2', 
+		'\x18', '\x19', '\a', '\x2', '\x2', '\x3', '\x19', '\x3', '\x3', '\x2', 
+		'\x2', '\x2', '\x1A', '\x1C', '\a', '\x3', '\x2', '\x2', '\x1B', '\x1D', 
+		'\x5', '\x12', '\n', '\x2', '\x1C', '\x1B', '\x3', '\x2', '\x2', '\x2', 
+		'\x1C', '\x1D', '\x3', '\x2', '\x2', '\x2', '\x1D', '\x1E', '\x3', '\x2', 
+		'\x2', '\x2', '\x1E', ' ', '\a', '\x4', '\x2', '\x2', '\x1F', '!', '\x5', 
+		'\x12', '\n', '\x2', ' ', '\x1F', '\x3', '\x2', '\x2', '\x2', ' ', '!', 
+		'\x3', '\x2', '\x2', '\x2', '!', '\"', '\x3', '\x2', '\x2', '\x2', '\"', 
+		'#', '\a', '\x5', '\x2', '\x2', '#', '$', '\x5', '\n', '\x6', '\x2', '$', 
+		'\x5', '\x3', '\x2', '\x2', '\x2', '%', '&', '\a', '\x6', '\x2', '\x2', 
+		'&', '+', '\x5', '\f', '\a', '\x2', '\'', '(', '\a', '\a', '\x2', '\x2', 
+		'(', '*', '\x5', '\f', '\a', '\x2', ')', '\'', '\x3', '\x2', '\x2', '\x2', 
+		'*', '-', '\x3', '\x2', '\x2', '\x2', '+', ')', '\x3', '\x2', '\x2', '\x2', 
+		'+', ',', '\x3', '\x2', '\x2', '\x2', ',', '.', '\x3', '\x2', '\x2', '\x2', 
+		'-', '+', '\x3', '\x2', '\x2', '\x2', '.', '/', '\a', '\b', '\x2', '\x2', 
+		'/', '\a', '\x3', '\x2', '\x2', '\x2', '\x30', '\x33', '\t', '\x2', '\x2', 
+		'\x2', '\x31', '\x32', '\a', '\t', '\x2', '\x2', '\x32', '\x34', '\x5', 
+		'\n', '\x6', '\x2', '\x33', '\x31', '\x3', '\x2', '\x2', '\x2', '\x33', 
+		'\x34', '\x3', '\x2', '\x2', '\x2', '\x34', '\t', '\x3', '\x2', '\x2', 
+		'\x2', '\x35', ':', '\x5', '\xE', '\b', '\x2', '\x36', ':', '\x5', '\x10', 
+		'\t', '\x2', '\x37', ':', '\x5', '\x4', '\x3', '\x2', '\x38', ':', '\x5', 
+		'\x6', '\x4', '\x2', '\x39', '\x35', '\x3', '\x2', '\x2', '\x2', '\x39', 
+		'\x36', '\x3', '\x2', '\x2', '\x2', '\x39', '\x37', '\x3', '\x2', '\x2', 
+		'\x2', '\x39', '\x38', '\x3', '\x2', '\x2', '\x2', ':', '\v', '\x3', '\x2', 
+		'\x2', '\x2', ';', '?', '\x5', '\xE', '\b', '\x2', '<', '?', '\x5', '\x10', 
+		'\t', '\x2', '=', '?', '\x5', '\b', '\x5', '\x2', '>', ';', '\x3', '\x2', 
+		'\x2', '\x2', '>', '<', '\x3', '\x2', '\x2', '\x2', '>', '=', '\x3', '\x2', 
+		'\x2', '\x2', '?', '\r', '\x3', '\x2', '\x2', '\x2', '@', '\x41', '\a', 
+		'\n', '\x2', '\x2', '\x41', '\xF', '\x3', '\x2', '\x2', '\x2', '\x42', 
+		'\x43', '\a', '\v', '\x2', '\x2', '\x43', '\x11', '\x3', '\x2', '\x2', 
+		'\x2', '\x44', '\x45', '\a', '\r', '\x2', '\x2', '\x45', '\x13', '\x3', 
+		'\x2', '\x2', '\x2', '\t', '\x16', '\x1C', ' ', '+', '\x33', '\x39', '>',
 	};
 
 	public static readonly ATN _ATN =
