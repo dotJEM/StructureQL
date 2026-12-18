@@ -14,6 +14,20 @@ namespace DotJEM.StructureQL.Test
                 Is.EqualTo(expected));
         }
 
+        [TestCase("")]
+        [TestCase("{id,name")]
+        [TestCase("{id,}")]
+        [TestCase("{id:}")]
+        [TestCase("{id} {name}")]
+        [TestCase("{id} trailing")]
+        [TestCase("{id}.")]
+        [TestCase(".{id}")]
+        [TestCase("{items:[1..]}")]
+        public void Parse_InvalidQuery_ThrowsArgumentException(string query)
+        {
+            Assert.Throws<ArgumentException>(() => new StructureQL().Parse(query));
+        }
+
         static IEnumerable<string[]> Parse_QueryInput_ReturnsExpected_Sources {
             get
             {
@@ -37,6 +51,10 @@ namespace DotJEM.StructureQL.Test
 
                 yield return Case(
                     "{ name }",
+                    "OBJECT(name=INCLUDE())");
+
+                yield return Case(
+                    " \t{name}\r\n",
                     "OBJECT(name=INCLUDE())");
 
                 yield return Case(
