@@ -207,6 +207,11 @@ IStructureQuery query = StructureQL.Parse("{id,name,links:{url} }");
 var result = listOfJObjects.Select(json => json.Query(query));
 ```
 
+Invalid query syntax throws `StructureQLSyntaxException` (an `ArgumentException`).
+Its `Line` is one-based, `Column` is zero-based, and `OffendingToken` and
+`Explanation` describe the first syntax error. The exception message includes
+the same details for both lexer and parser errors; end of input is `<EOF>`.
+
 
 
 
