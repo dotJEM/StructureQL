@@ -19,7 +19,7 @@ namespace DotJEM.StructureQL
 
             ICharStream inputStream = new AntlrInputStream(selector);
             StructureQLLexer lexer = new StructureQLLexer(inputStream);
-            ITokenStream tokenStream = new CommonTokenStream(lexer);
+            CommonTokenStream tokenStream = new CommonTokenStream(lexer);
             StructureQLParser parser = new StructureQLParser(tokenStream);
 
             CommonParserErrorListener errorCollector = new CommonParserErrorListener();
@@ -29,10 +29,13 @@ namespace DotJEM.StructureQL
             parser.RemoveErrorListeners();
             parser.AddErrorListener(errorCollector);
 
+            tokenStream.Fill();
+            var tree = parser.query();
             if (!errorCollector.IsValid)
-                throw new ArgumentException(errorCollector.ErrorMessage);
+                throw new StructureQLSyntaxException(errorCollector.ErrorLine, errorCollector.ErrorLocation,
+                    errorCollector.OffendingToken, errorCollector.ErrorMessage);
 
-            return parser.query().Accept(new StructureQlVisitor());
+            return tree.Accept(new StructureQlVisitor());
         }
     }
 }
