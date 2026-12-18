@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Antlr4.Runtime.Tree;
 using DotJEM.StructureQL.Generated.Parser;
@@ -23,14 +24,25 @@ public class StructureQlVisitor : StructureQLBaseVisitor<IStructureQuery>
 
     public override IStructureQuery VisitArray(StructureQLParser.ArrayContext context)
     {
-        int lower = context.lower != null ? int.Parse(context.lower.GetText()) : 0;
-        int upper = context.upper != null ? int.Parse(context.upper.GetText()) : int.MaxValue;
+        int lower = context.lower != null ? ParseBound(context.lower, "lower") : 0;
+        int upper = context.upper != null ? ParseBound(context.upper, "upper") : int.MaxValue;
+        if (lower > upper)
+            throw new ArgumentException($"Array range lower bound {lower} cannot be greater than upper bound {upper}.");
+
         IStructureQuery structureQuery = context.elementQuery.Accept(this);
         
         if (ShouldWrap(structureQuery))
             structureQuery = new ObjectStructureQuery(structureQuery);
 
         return new ArrayStructureQuery(lower, upper, structureQuery);
+    }
+
+    private static int ParseBound(StructureQLParser.NumberContext context, string bound)
+    {
+        string value = context.GetText();
+        if (!int.TryParse(value, out int result))
+            throw new ArgumentException($"Array range {bound} bound '{value}' must be between 0 and {int.MaxValue}.");
+        return result;
     }
 
     private static bool ShouldWrap(IStructureQuery query) 
