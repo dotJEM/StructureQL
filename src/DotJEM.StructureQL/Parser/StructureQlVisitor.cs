@@ -10,7 +10,9 @@ public class StructureQlVisitor : StructureQLBaseVisitor<IStructureQuery>
 {
     public override IStructureQuery VisitQuery(StructureQLParser.QueryContext context)
     {
-        IStructureQuery structureQuery = base.VisitQuery(context);
+        IStructureQuery structureQuery = context.match() != null
+            ? Visit(context.match())
+            : Visit(context.@object());
         if (structureQuery is not ObjectStructureQuery)
             structureQuery = new ObjectStructureQuery(structureQuery);
         return structureQuery;

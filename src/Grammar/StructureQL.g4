@@ -1,7 +1,7 @@
 grammar StructureQL;
 
 query
-    : match | object
+    : (match | object) EOF
     ;
 
 array
