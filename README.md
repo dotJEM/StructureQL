@@ -91,6 +91,8 @@ Result:
 **Return specific named properties:**  
 `{id,name}`
 
+Property names are case-sensitive and may appear only once within each object selector. For example, `{name,name}` is rejected with an `ArgumentException`; the same name may be used in different nested objects.
+
 Code
 ```CSharp
 JObject result = json.Query("{id,name}");
